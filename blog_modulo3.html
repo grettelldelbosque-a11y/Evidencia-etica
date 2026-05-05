@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ética Viva | Módulo 3 – Blog Académico</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ── RESET & ROOT ─────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink:       #0f0e0b;
+    --paper:     #faf8f3;
+    --cream:     #f0ece0;
+    --gold:      #c9922a;
+    --gold-lt:   #e8b84b;
+    --teal:      #1a7068;
+    --teal-lt:   #2eaf9f;
+    --rust:      #a33a2c;
+    --rust-lt:   #e05a44;
+    --violet:    #4a2d7a;
+    --violet-lt: #7b52b9;
+    --sage:      #3d6b4f;
+    --sage-lt:   #5fa377;
+    --navy:      #1a2d4a;
+    --muted:     #6b6457;
+    --border:    #dcd6c7;
+
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans:  'DM Sans', system-ui, sans-serif;
+    --mono:  'DM Mono', monospace;
+
+    --r-sm: 6px;
+    --r-md: 14px;
+    --r-lg: 24px;
+    --shadow: 0 4px 24px rgba(15,14,11,.10);
+    --shadow-lg: 0 12px 48px rgba(15,14,11,.15);
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* ── CURSOR PERSONALIZADO ─────────────────────────────────── */
+  body { cursor: none; }
+  #cursor {
+    width: 18px; height: 18px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: transform .15s ease, background .2s;
+    mix-blend-mode: multiply;
+  }
+  #cursor.big { transform: translate(-50%,-50%) scale(2.5); background: var(--teal-lt); }
+
+  /* ── NAV ──────────────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; width: 100%;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px;
+    height: 64px;
+    background: rgba(250,248,243,.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    z-index: 1000;
+    transition: box-shadow .3s;
+  }
+  nav.scrolled { box-shadow: var(--shadow); }
+  .nav-brand {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -.01em;
+  }
+  .nav-brand span { color: var(--gold); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    font-size: .85rem;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ─────────────────────────────────────────────────── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 80px 48px 48px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 30%, rgba(201,146,42,.12) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 80% 70%, rgba(26,112,104,.10) 0%, transparent 60%),
+      var(--paper);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(var(--border) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity: .4;
+  }
+  .hero-content {
+    position: relative;
+    max-width: 860px;
+    text-align: center;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: .78rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(201,146,42,.1);
+    border: 1px solid rgba(201,146,42,.3);
+    border-radius: 100px;
+    padding: 6px 18px;
+    margin-bottom: 28px;
+    animation: fadeUp .7s ease both;
+  }
+  h1.hero-title {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -.02em;
+    margin-bottom: 24px;
+    animation: fadeUp .7s .1s ease both;
+  }
+  h1.hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 580px;
+    margin: 0 auto 40px;
+    animation: fadeUp .7s .2s ease both;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--ink);
+    color: var(--paper);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: .95rem;
+    padding: 14px 32px;
+    border-radius: 100px;
+    transition: transform .2s, box-shadow .2s;
+    animation: fadeUp .7s .3s ease both;
+  }
+  .hero-cta:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+  .hero-cta .arrow { transition: transform .2s; }
+  .hero-cta:hover .arrow { transform: translateX(4px); }
+
+  /* ── FLOATING PILLS ───────────────────────────────────────── */
+  .float-pills {
+    position: absolute; inset: 0; pointer-events: none;
+    overflow: hidden;
+  }
+  .pill {
+    position: absolute;
+    font-family: var(--mono); font-size: .72rem;
+    padding: 6px 14px; border-radius: 100px;
+    animation: floatPill linear infinite;
+    opacity: .7;
+    white-space: nowrap;
+  }
+  .pill:nth-child(1){ left:8%;  top:20%; background:rgba(201,146,42,.15); color:var(--gold); animation-duration:14s; animation-delay:0s; }
+  .pill:nth-child(2){ right:6%; top:35%; background:rgba(26,112,104,.12); color:var(--teal); animation-duration:18s; animation-delay:-4s; }
+  .pill:nth-child(3){ left:12%; bottom:30%; background:rgba(163,58,44,.10); color:var(--rust); animation-duration:22s; animation-delay:-8s; }
+  .pill:nth-child(4){ right:14%; bottom:20%; background:rgba(74,45,122,.10); color:var(--violet); animation-duration:16s; animation-delay:-2s; }
+  .pill:nth-child(5){ left:50%; top:12%; background:rgba(61,107,79,.10); color:var(--sage); animation-duration:20s; animation-delay:-6s; }
+
+  @keyframes floatPill {
+    0%,100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-18px) rotate(2deg); }
+  }
+
+  /* ── SCROLL INDICATOR ─────────────────────────────────────── */
+  .scroll-ind {
+    position: absolute; bottom: 36px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: var(--muted); font-size: .75rem; letter-spacing: .08em;
+    animation: fadeUp .7s .6s ease both;
+  }
+  .scroll-ind .line {
+    width: 1px; height: 48px;
+    background: linear-gradient(var(--gold), transparent);
+    animation: scrollLine 1.8s ease-in-out infinite;
+  }
+  @keyframes scrollLine { 0%,100%{height:48px;opacity:1} 50%{height:24px;opacity:.4} }
+
+  /* ── SECTION BASE ─────────────────────────────────────────── */
+  section { padding: 96px 48px; }
+  .section-inner { max-width: 1080px; margin: 0 auto; }
+  .section-label {
+    font-family: var(--mono);
+    font-size: .75rem; letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::before {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--gold);
+  }
+  h2.section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    margin-bottom: 56px;
+  }
+
+  /* ── SUBTEMA CARDS ────────────────────────────────────────── */
+  #subtemas { background: var(--cream); }
+  .subtemas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+  .subtema-card {
+    background: var(--paper);
+    border-radius: var(--r-lg);
+    padding: 36px 32px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: transform .25s, box-shadow .25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .subtema-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 4px;
+  }
+  .subtema-card:nth-child(1)::before { background: var(--gold); }
+  .subtema-card:nth-child(2)::before { background: var(--teal); }
+  .subtema-card:nth-child(3)::before { background: var(--rust); }
+  .subtema-card:nth-child(4)::before { background: var(--violet); }
+  .subtema-card:nth-child(5)::before { background: var(--sage); }
+  .subtema-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .card-num {
+    font-family: var(--serif);
+    font-size: 3.5rem; font-weight: 900;
+    opacity: .08;
+    line-height: 1;
+    margin-bottom: 8px;
+    letter-spacing: -.04em;
+  }
+  .card-num.c1 { color: var(--gold); }
+  .card-num.c2 { color: var(--teal); }
+  .card-num.c3 { color: var(--rust); }
+  .card-num.c4 { color: var(--violet); }
+  .card-num.c5 { color: var(--sage); }
+  .card-icon {
+    font-size: 2rem; margin-bottom: 14px;
+    display: block;
+  }
+  .card-title {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+  .card-desc {
+    font-size: .9rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .card-tag {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 100px;
+  }
+  .subtema-card:nth-child(1) .card-tag { background:rgba(201,146,42,.12); color:var(--gold); }
+  .subtema-card:nth-child(2) .card-tag { background:rgba(26,112,104,.12); color:var(--teal); }
+  .subtema-card:nth-child(3) .card-tag { background:rgba(163,58,44,.12); color:var(--rust); }
+  .subtema-card:nth-child(4) .card-tag { background:rgba(74,45,122,.12); color:var(--violet); }
+  .subtema-card:nth-child(5) .card-tag { background:rgba(61,107,79,.12); color:var(--sage); }
+
+  /* ── ACCORDION ────────────────────────────────────────────── */
+  #contenido { background: var(--paper); }
+  .accordion-item {
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    margin-bottom: 16px;
+    overflow: hidden;
+    transition: box-shadow .2s;
+  }
+  .accordion-item:hover { box-shadow: var(--shadow); }
+  .accordion-btn {
+    width: 100%; text-align: left;
+    background: var(--paper);
+    border: none; cursor: pointer;
+    padding: 24px 32px;
+    display: flex; align-items: center; gap: 20px;
+    font-family: var(--serif);
+    font-size: 1.15rem; font-weight: 700;
+    color: var(--ink);
+    transition: background .2s;
+  }
+  .accordion-btn:hover { background: var(--cream); }
+  .acc-icon {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .acc-icon.g { background:rgba(201,146,42,.15); }
+  .acc-icon.t { background:rgba(26,112,104,.15); }
+  .acc-icon.r { background:rgba(163,58,44,.15); }
+  .acc-icon.v { background:rgba(74,45,122,.15); }
+  .acc-icon.s { background:rgba(61,107,79,.15); }
+  .acc-chevron {
+    margin-left: auto;
+    transition: transform .3s;
+    color: var(--muted);
+    font-size: 1rem;
+  }
+  .accordion-btn.open .acc-chevron { transform: rotate(180deg); }
+  .accordion-body {
+    max-height: 0; overflow: hidden;
+    transition: max-height .5s ease, padding .3s;
+    padding: 0 32px;
+    background: var(--cream);
+  }
+  .accordion-body.open { max-height: 9999px; padding: 32px; }
+
+  /* ── CONTENT BLOCKS ───────────────────────────────────────── */
+  .content-block p {
+    font-size: .97rem;
+    color: var(--ink);
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+  .content-block h4 {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 28px 0 10px;
+    padding-left: 14px;
+    border-left: 3px solid var(--gold);
+    color: var(--ink);
+  }
+  .content-block h4.t { border-color: var(--teal); }
+  .content-block h4.r { border-color: var(--rust); }
+  .content-block h4.v { border-color: var(--violet); }
+  .content-block h4.s { border-color: var(--sage); }
+
+  /* ── RECURSO CARDS ────────────────────────────────────────── */
+  .recursos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .recurso-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    padding: 20px;
+    text-decoration: none;
+    color: var(--ink);
+    display: flex; flex-direction: column; gap: 8px;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .recurso-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .recurso-type {
+    font-size: .7rem; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; padding: 3px 10px;
+    border-radius: 100px; display: inline-block; width: fit-content;
+  }
+  .rt-video { background:rgba(163,58,44,.12); color:var(--rust); }
+  .rt-web   { background:rgba(26,112,104,.12); color:var(--teal); }
+  .rt-act   { background:rgba(74,45,122,.12);  color:var(--violet); }
+  .recurso-name { font-weight: 600; font-size: .88rem; line-height: 1.4; }
+  .recurso-desc { font-size: .8rem; color: var(--muted); line-height: 1.5; }
+
+  /* ── EJEMPLO BOX ──────────────────────────────────────────── */
+  .ejemplo-box {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    padding: 24px 28px;
+    margin-top: 20px;
+    position: relative;
+  }
+  .ejemplo-box::before {
+    content: '"';
+    font-family: var(--serif);
+    font-size: 5rem;
+    color: var(--gold);
+    opacity: .15;
+    position: absolute;
+    top: -10px; left: 16px;
+    line-height: 1;
+  }
+  .ejemplo-label {
+    font-size: .72rem; font-weight: 700;
+    letter-spacing: .1em; text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .ejemplo-text { font-size: .93rem; color: var(--ink); line-height: 1.75; }
+
+  /* ── FUENTES CITAS ────────────────────────────────────────── */
+  .fuentes-list { list-style: none; margin-top: 16px; }
+  .fuentes-list li {
+    font-size: .82rem; color: var(--muted);
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    line-height: 1.6;
+    padding-left: 20px;
+    position: relative;
+  }
+  .fuentes-list li::before {
+    content: '›';
+    position: absolute; left: 0;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  /* ── QUIZ INTERACTIVO ────────────────────────────────────── */
+  #quiz { background: var(--navy); color: var(--paper); }
+  #quiz .section-label { color: rgba(255,255,255,.5); }
+  #quiz .section-label::before { background: var(--gold-lt); }
+  #quiz h2.section-title { color: var(--paper); }
+  .quiz-wrap {
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: var(--r-lg);
+    padding: 40px;
+  }
+  .quiz-progress {
+    display: flex; gap: 8px; margin-bottom: 32px;
+  }
+  .qp-dot {
+    height: 4px; flex: 1;
+    border-radius: 2px;
+    background: rgba(255,255,255,.15);
+    transition: background .3s;
+  }
+  .qp-dot.done { background: var(--gold-lt); }
+  .qp-dot.active { background: var(--gold); }
+  .quiz-question {
+    font-family: var(--serif);
+    font-size: 1.35rem; font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 28px;
+    color: var(--paper);
+    min-height: 64px;
+  }
+  .quiz-opts { display: flex; flex-direction: column; gap: 12px; }
+  .quiz-opt {
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: var(--r-md);
+    padding: 16px 22px;
+    font-size: .95rem;
+    color: rgba(255,255,255,.85);
+    cursor: pointer;
+    transition: background .2s, border-color .2s, transform .15s;
+    text-align: left;
+  }
+  .quiz-opt:hover { background: rgba(255,255,255,.13); border-color: var(--gold); transform: translateX(4px); }
+  .quiz-opt.correct { background: rgba(46,175,159,.2); border-color: var(--teal-lt); color: var(--paper); }
+  .quiz-opt.wrong   { background: rgba(224,90,68,.18); border-color: var(--rust-lt);  color: var(--paper); }
+  .quiz-feedback {
+    margin-top: 20px;
+    padding: 14px 18px;
+    border-radius: var(--r-sm);
+    font-size: .9rem;
+    font-weight: 500;
+    display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok  { background: rgba(46,175,159,.2); color: var(--teal-lt); border-left: 3px solid var(--teal-lt); }
+  .quiz-feedback.ko  { background: rgba(224,90,68,.18); color: var(--rust-lt);  border-left: 3px solid var(--rust-lt); }
+  .quiz-nav { display: flex; justify-content: flex-end; margin-top: 28px; }
+  .quiz-btn {
+    background: var(--gold);
+    color: var(--ink);
+    border: none; cursor: pointer;
+    font-weight: 700; font-size: .9rem;
+    padding: 12px 28px;
+    border-radius: 100px;
+    transition: transform .15s, box-shadow .15s;
+    display: none;
+  }
+  .quiz-btn.visible { display: inline-block; }
+  .quiz-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(201,146,42,.4); }
+  .quiz-result {
+    text-align: center; padding: 32px 0;
+    display: none;
+  }
+  .quiz-result.show { display: block; }
+  .result-score {
+    font-family: var(--serif);
+    font-size: 5rem; font-weight: 900;
+    color: var(--gold-lt);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .result-msg { font-size: 1.1rem; color: rgba(255,255,255,.7); }
+  .quiz-restart {
+    margin-top: 24px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,.2);
+    color: var(--paper);
+    padding: 12px 28px;
+    border-radius: 100px;
+    cursor: pointer;
+    font-size: .9rem;
+    transition: background .2s;
+  }
+  .quiz-restart:hover { background: rgba(255,255,255,.08); }
+
+  /* ── TIMELINE ─────────────────────────────────────────────── */
+  #timeline { background: var(--cream); }
+  .tl-wrap { position: relative; padding-left: 40px; }
+  .tl-wrap::before {
+    content: '';
+    position: absolute; left: 12px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(var(--gold), var(--teal), var(--violet));
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 48px;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity .5s, transform .5s;
+  }
+  .tl-item.visible { opacity: 1; transform: none; }
+  .tl-dot {
+    position: absolute; left: -44px; top: 4px;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    border: 3px solid var(--paper);
+    box-shadow: 0 0 0 2px currentColor;
+  }
+  .tl-dot.g { color: var(--gold); background: var(--gold); }
+  .tl-dot.t { color: var(--teal); background: var(--teal); }
+  .tl-dot.r { color: var(--rust); background: var(--rust); }
+  .tl-dot.v { color: var(--violet); background: var(--violet); }
+  .tl-dot.s { color: var(--sage); background: var(--sage); }
+  .tl-year {
+    font-family: var(--mono);
+    font-size: .78rem; letter-spacing: .1em;
+    color: var(--muted);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+  .tl-title {
+    font-family: var(--serif);
+    font-size: 1.2rem; font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .tl-text { font-size: .9rem; color: var(--muted); line-height: 1.65; }
+
+  /* ── MAPA MENTAL ──────────────────────────────────────────── */
+  #mapa { background: var(--paper); }
+  .mind-map-svg {
+    width: 100%; max-width: 700px;
+    display: block; margin: 0 auto;
+    filter: drop-shadow(0 8px 32px rgba(15,14,11,.08));
+  }
+
+  /* ── CONCLUSIONES ─────────────────────────────────────────── */
+  #conclusiones { background: var(--cream); }
+  .concl-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .concl-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+    transition: transform .25s, box-shadow .25s;
+  }
+  .concl-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .concl-num {
+    position: absolute; right: 24px; top: 20px;
+    font-family: var(--serif);
+    font-size: 4rem; font-weight: 900;
+    opacity: .06; line-height: 1;
+  }
+  .concl-emoji { font-size: 2rem; margin-bottom: 14px; display: block; }
+  .concl-title {
+    font-family: var(--serif);
+    font-size: 1.1rem; font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .concl-text { font-size: .9rem; color: var(--muted); line-height: 1.7; }
+
+  /* ── REFLEXIÓN PERSONAL ───────────────────────────────────── */
+  #reflexion {
+    background: linear-gradient(135deg, var(--navy) 0%, #0d1f35 100%);
+    color: var(--paper);
+    position: relative;
+    overflow: hidden;
+  }
+  #reflexion::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 80% 20%, rgba(201,146,42,.15) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  #reflexion .section-label { color: rgba(255,255,255,.45); }
+  #reflexion .section-label::before { background: var(--gold); }
+  #reflexion h2.section-title { color: var(--paper); }
+  .reflexion-text {
+    font-size: 1.08rem;
+    line-height: 1.85;
+    color: rgba(255,255,255,.82);
+    max-width: 760px;
+  }
+  .reflexion-text p { margin-bottom: 22px; }
+  .reflexion-highlight {
+    border-left: 3px solid var(--gold);
+    padding-left: 24px;
+    margin: 36px 0;
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    font-style: italic;
+    color: var(--gold-lt);
+    line-height: 1.55;
+  }
+  .ref-pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 48px;
+  }
+  .ref-pillar {
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: var(--r-md);
+    padding: 24px;
+  }
+  .ref-pillar-icon { font-size: 1.8rem; margin-bottom: 10px; display: block; }
+  .ref-pillar-title { font-weight: 700; margin-bottom: 8px; font-size: .95rem; }
+  .ref-pillar-text { font-size: .85rem; color: rgba(255,255,255,.6); line-height: 1.6; }
+
+  /* ── FOOTER ───────────────────────────────────────────────── */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,.5);
+    padding: 48px;
+    text-align: center;
+    font-size: .85rem;
+  }
+  footer strong { color: rgba(255,255,255,.85); }
+  .footer-logo {
+    font-family: var(--serif);
+    font-size: 1.5rem; font-weight: 900;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  /* ── ANIMATIONS ───────────────────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(24px); }
+    to   { opacity:1; transform:none; }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ───────────────────────────────────────────── */
+  @media (max-width: 768px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    section { padding: 64px 24px; }
+    #hero { padding: 80px 24px 48px; }
+    .accordion-btn { padding: 18px 20px; font-size: 1rem; }
+    .accordion-body.open { padding: 20px; }
+    .quiz-wrap { padding: 24px; }
+    footer { padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-brand" href="#">Ética <span>Viva</span></a>
+  <ul class="nav-links">
+    <li><a href="#subtemas">Subtemas</a></li>
+    <li><a href="#contenido">Contenido</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+    <li><a href="#conclusiones">Conclusiones</a></li>
+    <li><a href="#reflexion">Reflexión</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="float-pills">
+    <span class="pill">Códigos Universales</span>
+    <span class="pill">Ciudadanía Activa</span>
+    <span class="pill">Ética Teleológica</span>
+    <span class="pill">Interculturalidad</span>
+    <span class="pill">Sustentabilidad</span>
+  </div>
+  <div class="hero-content">
+    <div class="hero-tag">📚 Módulo 3 · Ética &amp; Filosofía · Licenciatura 2026</div>
+    <h1 class="hero-title">Ética <em>Viva</em><br>para el Mundo Real</h1>
+    <p class="hero-sub">Un blog académico interactivo sobre los cinco grandes pilares del pensamiento ético contemporáneo: de Aristóteles a los ODS.</p>
+    <a href="#subtemas" class="hero-cta">Explorar el módulo <span class="arrow">→</span></a>
+  </div>
+  <div class="scroll-ind">
+    <div class="line"></div>
+    <span>SCROLL</span>
+  </div>
+</section>
+
+<!-- SUBTEMAS (cards resumen) -->
+<section id="subtemas">
+  <div class="section-inner">
+    <div class="section-label">Los cinco pilares</div>
+    <h2 class="section-title reveal">¿Qué estudiaremos?</h2>
+    <div class="subtemas-grid">
+      <div class="subtema-card reveal" onclick="scrollTo('#contenido')">
+        <div class="card-num c1">01</div>
+        <span class="card-icon">⚖️</span>
+        <div class="card-title">Códigos de Alcance Universal</div>
+        <p class="card-desc">Normas éticas compartidas por la humanidad: Derechos Humanos, bioética y principios globales que trascienden fronteras.</p>
+        <span class="card-tag">Ética normativa</span>
+      </div>
+      <div class="subtema-card reveal" style="transition-delay:.1s">
+        <div class="card-num c2">02</div>
+        <span class="card-icon">🏛️</span>
+        <div class="card-title">Conceptos de Ciudadanía</div>
+        <p class="card-desc">De la polis griega al ciudadano global: derechos, deberes, participación política y ciudadanía multicultural.</p>
+        <span class="card-tag">Filosofía política</span>
+      </div>
+      <div class="subtema-card reveal" style="transition-delay:.2s">
+        <div class="card-num c3">03</div>
+        <span class="card-icon">🎯</span>
+        <div class="card-title">La Carga Teleológica</div>
+        <p class="card-desc">Aristóteles y la búsqueda de la eudaimonía: ¿hacia qué fines deben orientarse nuestras acciones para vivir bien?</p>
+        <span class="card-tag">Ética teleológica</span>
+      </div>
+      <div class="subtema-card reveal" style="transition-delay:.3s">
+        <div class="card-num c4">04</div>
+        <span class="card-icon">🌍</span>
+        <div class="card-title">Entendimiento Intercultural</div>
+        <p class="card-desc">Empatía, diálogo y competencia intercultural como herramientas para construir sociedades más justas y equitativas.</p>
+        <span class="card-tag">Interculturalidad</span>
+      </div>
+      <div class="subtema-card reveal" style="transition-delay:.4s">
+        <div class="card-num c5">05</div>
+        <span class="card-icon">🌱</span>
+        <div class="card-title">Desarrollo Sustentable y Futuro</div>
+        <p class="card-desc">Responsabilidad intergeneracional, ODS y ética ambiental: vivir hoy sin comprometer el mañana.</p>
+        <span class="card-tag">Ética ambiental</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTENIDO ACCORDION -->
+<section id="contenido">
+  <div class="section-inner">
+    <div class="section-label">Desarrollo temático</div>
+    <h2 class="section-title reveal">Contenido Completo</h2>
+    <div id="accordion">
+
+      <!-- SUBTEMA 1 -->
+      <div class="accordion-item reveal">
+        <button class="accordion-btn" onclick="toggleAcc(this)">
+          <div class="acc-icon g">⚖️</div>
+          <span>01 · Códigos de Alcance Universal</span>
+          <span class="acc-chevron">▾</span>
+        </button>
+        <div class="accordion-body">
+          <div class="content-block">
+            <h4>¿Qué son los códigos de alcance universal?</h4>
+            <p>Un <strong>código ético</strong> es un conjunto de normas, principios y valores destinados a orientar la conducta humana en distintos ámbitos, ya sea profesional, institucional o comunitario. Su propósito es mantener la integridad en las acciones y guiar la toma de decisiones hacia el bien colectivo <em>(Concepto.de, 2025)</em>.</p>
+            <p>Los principios éticos universales —como la <strong>justicia, la libertad, la honestidad y la verdad</strong>— constituyen el fundamento para la toma de decisiones en la vida personal y profesional. Estos principios trascienden las diferencias culturales porque responden a necesidades humanas fundamentales compartidas <em>(Algoreducation, 2024)</em>.</p>
+            <p>Históricamente, los grandes códigos universales surgieron como respuesta a crisis globales. La <strong>Declaración Universal de Derechos Humanos (1948)</strong>, la Declaración de Helsinki y el Protocolo de Kyoto representan intentos históricos por establecer marcos normativos compartidos que vinculen a las naciones y trasciendan los ordenamientos jurídicos locales <em>(Arbor-CSIC, 2020)</em>.</p>
+
+            <h4>Recursos complementarios</h4>
+            <div class="recursos-grid">
+              <a class="recurso-card" href="https://www.youtube.com/watch?v=3Jv3b7bTgAE" target="_blank">
+                <span class="recurso-type rt-video">▶ Video</span>
+                <div class="recurso-name">¿Qué son los códigos de ética?</div>
+                <div class="recurso-desc">Canal de Filosofía UNAM. Explicación accesible y visual de códigos éticos en el ámbito profesional.</div>
+              </a>
+              <a class="recurso-card" href="https://www.un.org/es/about-us/universal-declaration-of-human-rights" target="_blank">
+                <span class="recurso-type rt-web">🔗 Liga</span>
+                <div class="recurso-name">Declaración Universal de Derechos Humanos</div>
+                <div class="recurso-desc">ONU. Texto oficial completo del código ético de mayor alcance universal en la historia moderna.</div>
+              </a>
+              <div class="recurso-card" style="cursor:default">
+                <span class="recurso-type rt-act">🎲 Actividad lúdica</span>
+                <div class="recurso-name">El Juicio Ético</div>
+                <div class="recurso-desc">Juego de roles: equipos argumentan dilemas desde distintos códigos éticos (DDHH, código profesional, ética comunitaria). 50 min.</div>
+              </div>
+            </div>
+
+            <h4>Ejemplo de aplicación</h4>
+            <div class="ejemplo-box">
+              <div class="ejemplo-label">⚕️ Caso clínico en zona de conflicto</div>
+              <p class="ejemplo-text">Un médico en zona de conflicto bélico debe decidir a quién atender primero con recursos limitados. El Código Internacional de Ética Médica y la Declaración de Helsinki le proporcionan principios universales —dignidad humana, no maleficencia, justicia distributiva— para guiar su decisión, aunque las circunstancias sean culturalmente distintas a las del lugar donde fue formado.</p>
+            </div>
+
+            <h4>Referencias (APA 7.ª ed.)</h4>
+            <ul class="fuentes-list">
+              <li>Concepto.de. (2025). <em>Código de ética: qué es, características y ejemplos.</em> https://concepto.de/codigo-de-etica/</li>
+              <li>Algoreducation. (2024). <em>Ética y su alcance.</em> Algor Cards. https://cards.algoreducation.com/es/content/feOUfT4m/etica-principios-aplicacion</li>
+              <li>Arbor – CSIC. (2020). <em>Universales éticos: un debate contemporáneo.</em> Arbor, 196(795). https://arbor.revistas.csic.es/</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBTEMA 2 -->
+      <div class="accordion-item reveal" style="transition-delay:.1s">
+        <button class="accordion-btn" onclick="toggleAcc(this)">
+          <div class="acc-icon t">🏛️</div>
+          <span>02 · Conceptos de Ciudadanía</span>
+          <span class="acc-chevron">▾</span>
+        </button>
+        <div class="accordion-body">
+          <div class="content-block">
+            <h4 class="t">La ciudadanía como concepto ético-político</h4>
+            <p>La noción de ciudadanía presenta a los seres humanos como sujetos que participan en <strong>igualdad de derechos y deberes</strong> como miembros de la sociedad en la que conviven. Ya no se consideran siervos o súbditos, sino ciudadanos que exigen ser tratados como agentes activos en la construcción del bien común <em>(Estudioteca, 2013)</em>.</p>
+            <p>Históricamente, la ciudadanía griega se regía por tres principios: <strong>Isonomía</strong> (igualdad ante la ley), <strong>Isegoría</strong> (igualdad de palabra) y <strong>Koinonía</strong> (búsqueda del bien público). La ciudadanía contemporánea es multidimensional —civil, social, económica, política y cultural— y estas cinco dimensiones forman una unidad indivisible <em>(WikiFilosofía, 2024; SciELO México, 2012)</em>.</p>
+            <p>La ciudadanía actual está desafiada por la globalización, la migración masiva y el pluralismo cultural, que obligan a ampliar el concepto hacia modelos como la <strong>ciudadanía multicultural</strong> (Will Kymlicka) y la <strong>ciudadanía cosmopolita</strong>, que reconocen la diversidad como riqueza y no como amenaza <em>(UNAM Faro Democrático, 2022)</em>.</p>
+
+            <h4 class="t">Recursos complementarios</h4>
+            <div class="recursos-grid">
+              <a class="recurso-card" href="https://farodemocratico.juridicas.unam.mx/que-es-ser-ciudadano-y-que-es-ser-ciudadana/" target="_blank">
+                <span class="recurso-type rt-web">🔗 Liga</span>
+                <div class="recurso-name">¿Qué es ser ciudadano? – UNAM</div>
+                <div class="recurso-desc">Faro Democrático UNAM. Recurso institucional que explora las dimensiones filosófica, legal y política de la ciudadanía.</div>
+              </a>
+              <a class="recurso-card" href="https://www.bcn.cl/formacioncivica/detalle_guia?h=10221.3%2F46451" target="_blank">
+                <span class="recurso-type rt-web">🔗 Liga</span>
+                <div class="recurso-name">La Democracia y la Ciudadanía – BCN Chile</div>
+                <div class="recurso-desc">Biblioteca del Congreso de Chile. Guía de formación cívica con enfoques liberal, republicano y multicultural.</div>
+              </a>
+              <div class="recurso-card" style="cursor:default">
+                <span class="recurso-type rt-act">🎲 Actividad lúdica</span>
+                <div class="recurso-name">Mapa de Derechos y Deberes</div>
+                <div class="recurso-desc">Construcción colaborativa de mapa conceptual sobre las 5 dimensiones de la ciudadanía. Debate sobre derechos vulnerados. 60 min.</div>
+              </div>
+            </div>
+
+            <h4 class="t">Ejemplo de aplicación</h4>
+            <div class="ejemplo-box">
+              <div class="ejemplo-label">🛂 Caso migratorio</div>
+              <p class="ejemplo-text">Una persona migrante llega a un nuevo país y desconoce sus derechos. Desde el concepto de ciudadanía social (T.H. Marshall) y la ciudadanía multicultural (Will Kymlicka), se argumenta que esta persona merece acceso a servicios básicos de salud y educación, independientemente de su estatus migratorio formal.</p>
+            </div>
+
+            <h4 class="t">Referencias (APA 7.ª ed.)</h4>
+            <ul class="fuentes-list">
+              <li>Oxfam Intermón. (2021). <em>Sobre el concepto de ciudadanía: definición, derechos y deberes.</em> https://blog.oxfamintermon.org/</li>
+              <li>WikiFilosofía. (2024). <em>Ciudadanía: evolución histórica, derechos y deberes.</em> https://www.wikifilosofia.net/</li>
+              <li>Reyes Heroles, F. (2012). <em>Dimensiones constitutivas y ejes estructurales de la ciudadanía.</em> Perfiles Latinoamericanos, 20(40), 29-56.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBTEMA 3 -->
+      <div class="accordion-item reveal" style="transition-delay:.2s">
+        <button class="accordion-btn" onclick="toggleAcc(this)">
+          <div class="acc-icon r">🎯</div>
+          <span>03 · La Carga Teleológica: Ética para Vivir Mejor</span>
+          <span class="acc-chevron">▾</span>
+        </button>
+        <div class="accordion-body">
+          <div class="content-block">
+            <h4 class="r">¿Qué es la ética teleológica?</h4>
+            <p>La palabra griega <strong>telos</strong> significa meta, fin o propósito. La ética teleológica define y explica las acciones correctas en términos de generar un estado de cosas bueno, centrando su atención en los resultados y fines más que en las reglas o intenciones <em>(Ciencias Sociales III, 2025)</em>.</p>
+            <p>Aristóteles plantea la búsqueda de la <strong>eudaimonía</strong> —bienestar/autorrealización— como fin último de toda acción humana. Vivir virtuosamente es, para él, la mejor manera de asegurar una vida feliz. El hombre que quiere vivir bien debe vivir de acuerdo con la razón y el cultivo de las virtudes del alma <em>(Apuntes Selectividad, 2025)</em>.</p>
+            <p>La ética teleológica incluye diversas corrientes: el <strong>eudemonismo</strong> (Aristóteles), el <strong>utilitarismo</strong> (Bentham, Mill), el <strong>pragmatismo</strong> (Dewey) y el <strong>existencialismo</strong> (Sartre). Todas comparten la orientación hacia los fines, aunque difieren en qué constituye el bien a alcanzar <em>(Mercaba, 2020)</em>.</p>
+
+            <h4 class="r">Recursos complementarios</h4>
+            <div class="recursos-grid">
+              <a class="recurso-card" href="https://www.youtube.com/watch?v=WqMp6-QRpMY" target="_blank">
+                <span class="recurso-type rt-video">▶ Video</span>
+                <div class="recurso-name">Aristóteles: Ética a Nicómaco y la Eudaimonia</div>
+                <div class="recurso-desc">Canal Filosofía en español. Explicación didáctica sobre ética aristotélica y la virtud como camino a la vida buena.</div>
+              </a>
+              <a class="recurso-card" href="https://2022.comunicacionypensamiento.org/ponencia/la-etica-como-manifestacion-implicita-del-poder-la-dicotomia-de-la-deontologia-frente-a-la-teleologia/" target="_blank">
+                <span class="recurso-type rt-web">🔗 Liga</span>
+                <div class="recurso-name">Deontología vs. Teleología</div>
+                <div class="recurso-desc">Congreso Internacional Comunicación y Pensamiento. Artículo académico que contrasta Aristóteles y Kant.</div>
+              </a>
+              <div class="recurso-card" style="cursor:default">
+                <span class="recurso-type rt-act">🎲 Actividad lúdica</span>
+                <div class="recurso-name">¿Cuál es tu Telos?</div>
+                <div class="recurso-desc">Reflexión guiada con tarjetas: ¿Qué quiero lograr? ¿Qué virtudes necesito? ¿Mis acciones se alinean con ese fin? 45 min.</div>
+              </div>
+            </div>
+
+            <h4 class="r">Ejemplo de aplicación</h4>
+            <div class="ejemplo-box">
+              <div class="ejemplo-label">📝 Dilema académico</div>
+              <p class="ejemplo-text">Un estudiante universitario debe decidir si copia un examen para aprobar. Desde la ética teleológica aristotélica, la pregunta no es solo «¿está prohibido?» sino «¿esta acción contribuye a mi eudaimonía, a convertirme en una persona virtuosa y feliz?» La trampa daña el carácter (ethos) del agente, alejándolo del bien que persigue a largo plazo.</p>
+            </div>
+
+            <h4 class="r">Referencias (APA 7.ª ed.)</h4>
+            <ul class="fuentes-list">
+              <li>Apuntes Selectividad. (2025). <em>La ética teleológica de Aristóteles.</em> https://www.apuntes-selectividad.com/</li>
+              <li>Mercaba. (2020). <em>Deontología y teleología.</em> Vocabulario de Teología. https://www.mercaba.org/</li>
+              <li>Campus ORT. (2023). <em>Ética teleológica y deontológica.</em> https://campus.ort.edu.ar/</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBTEMA 4 -->
+      <div class="accordion-item reveal" style="transition-delay:.3s">
+        <button class="accordion-btn" onclick="toggleAcc(this)">
+          <div class="acc-icon v">🌍</div>
+          <span>04 · Entendimiento Intercultural</span>
+          <span class="acc-chevron">▾</span>
+        </button>
+        <div class="accordion-body">
+          <div class="content-block">
+            <h4 class="v">La interculturalidad como filosofía</h4>
+            <p>La interculturalidad se origina en la filosofía del <strong>pluralismo cultural</strong> y comprende la cultura como una construcción permanente, dinámica, comunitaria y universal. La cultura no es un dato estático sino una fuente de cambio, creatividad y libertad que abre posibilidades de innovación y empoderamiento <em>(Redalyc, 2024)</em>.</p>
+            <p>Las <strong>competencias interculturales</strong> son herramientas para elevar la tolerancia, el entendimiento mutuo y la empatía con la otredad. En América Latina, la educación intercultural surge como estrategia transformadora para develar y transformar desigualdades históricamente arraigadas, como la exclusión indígena y el racismo estructural <em>(SciELO México, 2017)</em>.</p>
+            <p>La educación intercultural construye sus objetivos sobre ideales filosóficos de <strong>libertad, justicia, igualdad y dignidad humana</strong>. En el contexto globalizado, cultivar ciudadanos capaces de participar activamente en sociedades diversas requiere desarrollar no solo habilidades técnicas sino también una sensibilidad profunda hacia el otro <em>(SciELO Ecuador, 2024)</em>.</p>
+
+            <h4 class="v">Recursos complementarios</h4>
+            <div class="recursos-grid">
+              <a class="recurso-card" href="https://www.youtube.com/watch?v=oOuCU5YNQFY" target="_blank">
+                <span class="recurso-type rt-video">▶ Video</span>
+                <div class="recurso-name">Interculturalidad: más allá de la tolerancia</div>
+                <div class="recurso-desc">TED en Español. Conferencia sobre cómo el diálogo intercultural transforma comunidades y fomenta la empatía cultural.</div>
+              </a>
+              <a class="recurso-card" href="https://unesdoc.unesco.org/ark:/48223/pf0000246056_spa" target="_blank">
+                <span class="recurso-type rt-web">🔗 Liga</span>
+                <div class="recurso-name">Marco de Competencias Interculturales – UNESCO</div>
+                <div class="recurso-desc">Documento oficial de la UNESCO con el marco conceptual y operativo para desarrollar competencias interculturales.</div>
+              </a>
+              <div class="recurso-card" style="cursor:default">
+                <span class="recurso-type rt-act">🎲 Actividad lúdica</span>
+                <div class="recurso-name">El Banco de Culturas</div>
+                <div class="recurso-desc">Simulación: grupos representan culturas distintas (japonesa, maya, nórdica) y negocian un proyecto común. 70 min.</div>
+              </div>
+            </div>
+
+            <h4 class="v">Ejemplo de aplicación</h4>
+            <div class="ejemplo-box">
+              <div class="ejemplo-label">💼 Contexto laboral internacional</div>
+              <p class="ejemplo-text">Un gerente mexicano dirige una filial en Japón. Sin competencia intercultural, puede interpretar el silencio de sus empleados como desinterés, cuando en realidad es una señal de respeto y reflexión. El entendimiento intercultural le permite reinterpretar conductas desde el marco cultural del otro, evitando conflictos y mejorando la comunicación organizacional.</p>
+            </div>
+
+            <h4 class="v">Referencias (APA 7.ª ed.)</h4>
+            <ul class="fuentes-list">
+              <li>SciELO México. (2017). <em>Interculturalidad: una aproximación antropológica.</em> Perfiles Educativos, 39(156), 192-207.</li>
+              <li>Divulgación Dinámica. (2022). <em>La educación intercultural en el ámbito escolar.</em> https://divulgaciondinamica.es/</li>
+              <li>SciELO Ecuador. (2024). <em>Interculturalidad en la Educación.</em> Revista Andina de Educación, 7(3).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBTEMA 5 -->
+      <div class="accordion-item reveal" style="transition-delay:.4s">
+        <button class="accordion-btn" onclick="toggleAcc(this)">
+          <div class="acc-icon s">🌱</div>
+          <span>05 · Desarrollo Sustentable y Futuro</span>
+          <span class="acc-chevron">▾</span>
+        </button>
+        <div class="accordion-body">
+          <div class="content-block">
+            <h4 class="s">Ética y sustentabilidad</h4>
+            <p>El <strong>Informe Brundtland (1987)</strong> definió el desarrollo sostenible como «aquel que satisface las necesidades del presente sin comprometer la capacidad de las generaciones futuras para satisfacer las suyas propias». Este concepto integra tres dimensiones inseparables: crecimiento económico, justicia social y conservación ambiental <em>(SciELO Chile, 2013)</em>.</p>
+            <p>La ética es una variable medular del desarrollo sustentable: las conductas y estilos de vida revelan los valores que rigen la gestión de los recursos. Tres principios éticos fundamentales lo sostienen: <strong>justicia y equidad</strong> en la distribución de recursos, <strong>responsabilidad intergeneracional</strong>, y <strong>solidaridad</strong> entre seres humanos y con la naturaleza <em>(Ciencia UANL, 2020)</em>.</p>
+            <p>La ética para la sustentabilidad, según Enrique Leff, es una <strong>ética de la diversidad</strong> donde se conjuga el ethos de distintas culturas. Es radical porque va a la raíz de la crisis ambiental para remover los cimientos filosóficos y culturales de una civilización hegemónica que homogeniza y desperdicia los recursos del planeta <em>(Leff, 2002)</em>.</p>
+
+            <h4 class="s">Recursos complementarios</h4>
+            <div class="recursos-grid">
+              <a class="recurso-card" href="https://www.youtube.com/watch?v=5G0h0PtfF9M" target="_blank">
+                <span class="recurso-type rt-video">▶ Video</span>
+                <div class="recurso-name">Los ODS explicados – ONU</div>
+                <div class="recurso-desc">Video oficial de la ONU sobre los 17 Objetivos de Desarrollo Sostenible y cómo contribuir desde la vida cotidiana.</div>
+              </a>
+              <a class="recurso-card" href="https://www.sostenibilidad.com/medio-ambiente/filosofia-verde-defender-el-planeta-para-un-futuro-sostenible" target="_blank">
+                <span class="recurso-type rt-web">🔗 Liga</span>
+                <div class="recurso-name">Filosofía verde y sustentabilidad</div>
+                <div class="recurso-desc">Sostenibilidad.com / Acciona. Cómo el pensamiento crítico filosófico orienta modelos de desarrollo más justos.</div>
+              </a>
+              <div class="recurso-card" style="cursor:default">
+                <span class="recurso-type rt-act">🎲 Actividad lúdica</span>
+                <div class="recurso-name">La Asamblea del Futuro</div>
+                <div class="recurso-desc">Debate prospectivo: actores (comunidades, empresas, gobierno, jóvenes del 2050) defienden modelos de desarrollo y redactan una declaración colectiva. 80 min.</div>
+              </div>
+            </div>
+
+            <h4 class="s">Ejemplo de aplicación</h4>
+            <div class="ejemplo-box">
+              <div class="ejemplo-label">💧 Caso Tabasco – Agua y ética ambiental</div>
+              <p class="ejemplo-text">Una empresa extrae agua de un acuífero en Tabasco sin estudios de impacto ambiental suficientes, afectando a comunidades rurales. Desde la ética del desarrollo sustentable y la justicia ambiental, la empresa viola el principio de responsabilidad intergeneracional y el derecho al agua, interpelando al Estado a intervenir desde un marco ético-normativo.</p>
+            </div>
+
+            <h4 class="s">Referencias (APA 7.ª ed.)</h4>
+            <ul class="fuentes-list">
+              <li>SciELO Chile. (2013). <em>La ética medio ambiental: principios y valores para una ciudadanía responsable.</em> Polis, 12(34).</li>
+              <li>Ciencia UANL. (2020). <em>Desarrollo sustentable con ética.</em> Universidad Autónoma de Nuevo León.</li>
+              <li>Leff, E. (2002). <em>Manifiesto por la vida: por una ética para la sustentabilidad.</em> Ambiente y Sociedade, 5(10), 1-14.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ INTERACTIVO -->
+<section id="quiz">
+  <div class="section-inner">
+    <div class="section-label">Autoevaluación</div>
+    <h2 class="section-title">¿Cuánto aprendiste?</h2>
+    <div class="quiz-wrap">
+      <div class="quiz-progress" id="qProgress"></div>
+      <div id="quizMain">
+        <div class="quiz-question" id="qQuestion"></div>
+        <div class="quiz-opts" id="qOpts"></div>
+        <div class="quiz-feedback" id="qFeedback"></div>
+        <div class="quiz-nav">
+          <button class="quiz-btn" id="qNext" onclick="nextQ()">Siguiente →</button>
+        </div>
+      </div>
+      <div class="quiz-result" id="qResult">
+        <div class="result-score" id="rScore"></div>
+        <div class="result-msg" id="rMsg"></div>
+        <br>
+        <button class="quiz-restart" onclick="startQuiz()">↺ Volver a intentar</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE HISTÓRICO -->
+<section id="timeline">
+  <div class="section-inner">
+    <div class="section-label">Contexto histórico</div>
+    <h2 class="section-title reveal">Hitos del Pensamiento Ético</h2>
+    <div class="tl-wrap">
+      <div class="tl-item">
+        <div class="tl-dot g"></div>
+        <div class="tl-year">384–322 a.C.</div>
+        <div class="tl-title">Aristóteles y la Ética a Nicómaco</div>
+        <div class="tl-text">Aristóteles funda la ética teleológica: el fin de toda acción humana es la eudaimonía (felicidad como bienestar). La virtud es el camino; la prudencia (phronesis), la guía.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot t"></div>
+        <div class="tl-year">s. V a.C. – s. XVIII</div>
+        <div class="tl-title">De la polis griega a la Ciudadanía moderna</div>
+        <div class="tl-text">La ciudadanía evoluciona de la participación en la Asamblea ateniense hasta los derechos del ciudadano burgués en las Revoluciones francesa, americana e inglesa.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot r"></div>
+        <div class="tl-year">1948</div>
+        <div class="tl-title">Declaración Universal de Derechos Humanos</div>
+        <div class="tl-text">La ONU proclama el código ético de mayor alcance universal de la historia moderna: 30 artículos que establecen los derechos inalienables de toda persona.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot v"></div>
+        <div class="tl-year">1987</div>
+        <div class="tl-title">Informe Brundtland: Nuestro Futuro Común</div>
+        <div class="tl-text">La Comisión Mundial sobre Medio Ambiente define el desarrollo sostenible y establece la responsabilidad intergeneracional como principio ético central.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot s"></div>
+        <div class="tl-year">2015</div>
+        <div class="tl-title">Agenda 2030 y los 17 ODS</div>
+        <div class="tl-text">La ONU aprueba los Objetivos de Desarrollo Sostenible: la hoja de ruta ética más ambiciosa de la humanidad para un futuro justo, equitativo y sustentable para 2030.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAPA MENTAL SVG -->
+<section id="mapa">
+  <div class="section-inner">
+    <div class="section-label">Síntesis visual</div>
+    <h2 class="section-title reveal">Mapa Mental del Módulo 3</h2>
+    <svg class="mind-map-svg reveal" viewBox="0 0 700 500" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6 Z" fill="#dcd6c7"/>
+        </marker>
+      </defs>
+      <!-- Center -->
+      <ellipse cx="350" cy="250" rx="82" ry="48" fill="#0f0e0b" rx="16"/>
+      <text x="350" y="245" text-anchor="middle" font-family="'Playfair Display',serif" font-size="13" fill="#faf8f3" font-weight="900">Módulo 3</text>
+      <text x="350" y="263" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="10" fill="rgba(250,248,243,.6)">Ética &amp; Filosofía</text>
+
+      <!-- Lines -->
+      <line x1="268" y1="225" x2="172" y2="130" stroke="#dcd6c7" stroke-width="1.5" marker-end="url(#arr)"/>
+      <line x1="268" y1="260" x2="150" y2="280" stroke="#dcd6c7" stroke-width="1.5" marker-end="url(#arr)"/>
+      <line x1="350" y1="298" x2="350" y2="390" stroke="#dcd6c7" stroke-width="1.5" marker-end="url(#arr)"/>
+      <line x1="432" y1="225" x2="528" y2="130" stroke="#dcd6c7" stroke-width="1.5" marker-end="url(#arr)"/>
+      <line x1="432" y1="260" x2="540" y2="310" stroke="#dcd6c7" stroke-width="1.5" marker-end="url(#arr)"/>
+
+      <!-- Node 1 Codes -->
+      <rect x="90" y="96" width="155" height="60" rx="12" fill="#c9922a" opacity=".15" stroke="#c9922a" stroke-width="1.5"/>
+      <text x="167" y="120" text-anchor="middle" font-family="'Playfair Display',serif" font-size="11" fill="#c9922a" font-weight="700">⚖️ Códigos</text>
+      <text x="167" y="138" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="10" fill="#6b6457">Universales</text>
+      <text x="167" y="152" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="9" fill="#6b6457">DDHH · Bioética</text>
+
+      <!-- Node 2 Ciudadanía -->
+      <rect x="50" y="248" width="155" height="60" rx="12" fill="#1a7068" opacity=".15" stroke="#1a7068" stroke-width="1.5"/>
+      <text x="127" y="272" text-anchor="middle" font-family="'Playfair Display',serif" font-size="11" fill="#1a7068" font-weight="700">🏛️ Ciudadanía</text>
+      <text x="127" y="290" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="10" fill="#6b6457">Derechos · Deberes</text>
+      <text x="127" y="304" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="9" fill="#6b6457">Participación política</text>
+
+      <!-- Node 3 Sustentabilidad -->
+      <rect x="268" y="388" width="164" height="60" rx="12" fill="#3d6b4f" opacity=".15" stroke="#3d6b4f" stroke-width="1.5"/>
+      <text x="350" y="412" text-anchor="middle" font-family="'Playfair Display',serif" font-size="11" fill="#3d6b4f" font-weight="700">🌱 Sustentabilidad</text>
+      <text x="350" y="430" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="10" fill="#6b6457">ODS · Ética ambiental</text>
+      <text x="350" y="444" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="9" fill="#6b6457">Futuras generaciones</text>
+
+      <!-- Node 4 Teleología -->
+      <rect x="455" y="96" width="155" height="60" rx="12" fill="#a33a2c" opacity=".15" stroke="#a33a2c" stroke-width="1.5"/>
+      <text x="532" y="120" text-anchor="middle" font-family="'Playfair Display',serif" font-size="11" fill="#a33a2c" font-weight="700">🎯 Teleología</text>
+      <text x="532" y="138" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="10" fill="#6b6457">Eudaimonía · Virtud</text>
+      <text x="532" y="152" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="9" fill="#6b6457">Aristóteles · Telos</text>
+
+      <!-- Node 5 Intercultural -->
+      <rect x="455" y="278" width="155" height="60" rx="12" fill="#4a2d7a" opacity=".15" stroke="#4a2d7a" stroke-width="1.5"/>
+      <text x="532" y="302" text-anchor="middle" font-family="'Playfair Display',serif" font-size="11" fill="#4a2d7a" font-weight="700">🌍 Intercultural</text>
+      <text x="532" y="320" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="10" fill="#6b6457">Empatía · Diálogo</text>
+      <text x="532" y="334" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="9" fill="#6b6457">Pluralismo cultural</text>
+    </svg>
+  </div>
+</section>
+
+<!-- CONCLUSIONES -->
+<section id="conclusiones">
+  <div class="section-inner">
+    <div class="section-label">Cierre académico</div>
+    <h2 class="section-title reveal">Conclusiones del Módulo 3</h2>
+    <div class="concl-grid">
+      <div class="concl-card reveal">
+        <div class="concl-num">1</div>
+        <span class="concl-emoji">🔗</span>
+        <div class="concl-title">La ética es inseparable de la acción</div>
+        <p class="concl-text">El Módulo 3 confirma que la ética no es un conjunto abstracto de reglas, sino una práctica cotidiana. Los cinco subtemas demuestran que cada decisión —personal, profesional, ciudadana y ambiental— tiene una dimensión ética que no puede ignorarse. La reflexión sobre el <em>telos</em> y los códigos universales recuerda que actuar bien no es optativo.</p>
+      </div>
+      <div class="concl-card reveal" style="transition-delay:.1s">
+        <div class="concl-num">2</div>
+        <span class="concl-emoji">🌐</span>
+        <div class="concl-title">La globalización exige ética intercultural</div>
+        <p class="concl-text">En un mundo hiperconectado, la competencia intercultural es una necesidad, no un lujo. El entendimiento del otro —sus valores, silencios, formas de relacionarse— es la base de una ciudadanía global funcional. Sin esta competencia, los conflictos culturales son inevitables y las soluciones colectivas, imposibles.</p>
+      </div>
+      <div class="concl-card reveal" style="transition-delay:.2s">
+        <div class="concl-num">3</div>
+        <span class="concl-emoji">🏛️</span>
+        <div class="concl-title">La ciudadanía activa es la ética hecha política</div>
+        <p class="concl-text">Ser ciudadano no es solo poseer una credencial de elector. Implica participar, deliberar, exigir derechos y cumplir deberes. La ciudadanía multicultural y cosmopolita exige, además, reconocer que los derechos de los excluidos —migrantes, minorías, pueblos indígenas— son también derechos universales.</p>
+      </div>
+      <div class="concl-card reveal" style="transition-delay:.3s">
+        <div class="concl-num">4</div>
+        <span class="concl-emoji">🌱</span>
+        <div class="concl-title">El futuro del planeta es un imperativo ético</div>
+        <p class="concl-text">El desarrollo sustentable no es solo una política pública: es una obligación moral con las generaciones que aún no existen. Los ODS y la ética ambiental nos recuerdan que el consumo irresponsable, la contaminación y la inequidad no son solo problemas económicos, sino faltas éticas graves con consecuencias reales.</p>
+      </div>
+      <div class="concl-card reveal" style="transition-delay:.4s">
+        <div class="concl-num">5</div>
+        <span class="concl-emoji">⚖️</span>
+        <div class="concl-title">Los códigos universales necesitan ciudadanos comprometidos</div>
+        <p class="concl-text">La Declaración Universal de Derechos Humanos, los ODS y los códigos bioéticos son letra muerta si no existen ciudadanos que los conozcan, los exijan y los practiquen. El aprendizaje de este módulo confirma que la ética profesional comienza con la formación del carácter: un proceso que no termina en el aula.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFLEXIÓN PERSONAL -->
+<section id="reflexion">
+  <div class="section-inner">
+    <div class="section-label">Reflexión final</div>
+    <h2 class="section-title">Mi Reflexión Personal</h2>
+    <div class="reflexion-text">
+      <p>El recorrido por el Módulo 3 de Ética y Filosofía ha sido, antes que un ejercicio académico, un espejo. Revisar los cinco subtemas —códigos universales, ciudadanía, teleología, interculturalidad y sustentabilidad— me ha obligado a preguntarme no solo <em>qué dice la teoría</em>, sino <em>cómo vivo yo estas ideas</em> cada día.</p>
+
+      <div class="reflexion-highlight">
+        "La ética no es lo que dices que harías en una situación difícil; es lo que haces cuando nadie te observa."
+      </div>
+
+      <p>El subtema que más impacto tuvo en mí fue la <strong>carga teleológica</strong>. La pregunta aristotélica —¿hacia qué fin orientas tus acciones?— no es una pregunta filosófica abstracta: es la pregunta que define el proyecto de vida. Descubrir que la virtud no es una restricción, sino el camino hacia la propia felicidad, cambia radicalmente la perspectiva con la que se toman las decisiones cotidianas.</p>
+      <p>El <strong>entendimiento intercultural</strong> me confrontó con mis propios prejuicios. En un país como México, con 68 pueblos indígenas y una diversidad cultural extraordinaria, resulta paradójico que convivamos con tanta incomprensión mutua. Este subtema me compromete a practicar la escucha activa y a suspender el juicio antes de entender al otro desde su propio horizonte cultural.</p>
+      <p>Finalmente, el <strong>desarrollo sustentable</strong> me recuerda que soy parte de una cadena intergeneracional. Mis decisiones de consumo, mis hábitos ambientales y mi participación ciudadana tienen consecuencias reales para personas que aún no han nacido. Esta responsabilidad es, quizás, el mayor llamado ético de nuestro tiempo.</p>
+    </div>
+
+    <div class="ref-pillars">
+      <div class="ref-pillar">
+        <span class="ref-pillar-icon">💼</span>
+        <div class="ref-pillar-title">Impacto profesional</div>
+        <div class="ref-pillar-text">Tomar decisiones con integridad, anteponer el bien colectivo al beneficio individual y actuar con transparencia incluso cuando nadie lo exige.</div>
+      </div>
+      <div class="ref-pillar">
+        <span class="ref-pillar-icon">🏠</span>
+        <div class="ref-pillar-title">Impacto personal</div>
+        <div class="ref-pillar-text">Cultivar virtudes —honestidad, templanza, justicia— no como obligaciones externas, sino como expresiones genuinas del tipo de persona que quiero ser.</div>
+      </div>
+      <div class="ref-pillar">
+        <span class="ref-pillar-icon">🗳️</span>
+        <div class="ref-pillar-title">Ciudadanía activa</div>
+        <div class="ref-pillar-text">Participar en la vida pública, exigir rendición de cuentas, votar informado y defender los derechos de quienes tienen menos voz.</div>
+      </div>
+      <div class="ref-pillar">
+        <span class="ref-pillar-icon">🌎</span>
+        <div class="ref-pillar-title">Responsabilidad ambiental</div>
+        <div class="ref-pillar-text">Reducir mi huella de carbono, apoyar iniciativas sustentables y entender que el cuidado del planeta es también una forma de ciudadanía.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Ética Viva</div>
+  <p>Blog académico desarrollado para el <strong>Módulo 3 · Ética y Filosofía</strong> · Licenciatura 2026</p>
+  <p style="margin-top:8px">Creado con ❤️ y con rigor académico · Todas las fuentes citadas en formato APA 7.ª edición</p>
+</footer>
+
+<!-- SCRIPTS -->
+<script>
+  /* ── CURSOR ──────────────────────────────── */
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top  = e.clientY + 'px';
+  });
+  document.querySelectorAll('a,button,.subtema-card,.recurso-card').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('big'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('big'));
+  });
+
+  /* ── NAV SCROLL ──────────────────────────── */
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  /* ── REVEAL ON SCROLL ────────────────────── */
+  const revealEls = document.querySelectorAll('.reveal, .tl-item');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  /* ── ACCORDION ───────────────────────────── */
+  function toggleAcc(btn) {
+    const body = btn.nextElementSibling;
+    const isOpen = body.classList.contains('open');
+    document.querySelectorAll('.accordion-body').forEach(b => b.classList.remove('open'));
+    document.querySelectorAll('.accordion-btn').forEach(b => b.classList.remove('open'));
+    if (!isOpen) { body.classList.add('open'); btn.classList.add('open'); }
+  }
+
+  /* ── SMOOTH SCROLL HELPER ────────────────── */
+  function scrollTo(sel) { document.querySelector(sel).scrollIntoView({behavior:'smooth'}); }
+
+  /* ── QUIZ ────────────────────────────────── */
+  const quizData = [
+    {
+      q: "¿Cuál fue el primer gran código ético de alcance universal en el siglo XX?",
+      opts: ["El Código de Nuremberg", "La Declaración Universal de Derechos Humanos", "El Protocolo de Kyoto", "La Carta Magna"],
+      ans: 1,
+      feedback: "✅ Correcto. La Declaración Universal de Derechos Humanos (1948) es el código ético de mayor alcance universal de la historia moderna."
+    },
+    {
+      q: "En la antigua Atenas, ¿qué principio establecía la igualdad de palabra para todos los ciudadanos?",
+      opts: ["Isonomía", "Koinonía", "Isegoría", "Eudaimonía"],
+      ans: 2,
+      feedback: "✅ Correcto. La Isegoría era el principio que garantizaba a todo ciudadano el mismo derecho a la palabra en la Asamblea."
+    },
+    {
+      q: "¿Qué término griego usó Aristóteles para referirse a la felicidad como bienestar y autorrealización?",
+      opts: ["Phronesis", "Eudaimonía", "Arete", "Telos"],
+      ans: 1,
+      feedback: "✅ Correcto. La eudaimonía es el concepto aristotélico de felicidad entendida como bienestar y autorrealización, no como placer pasajero."
+    },
+    {
+      q: "Según el Informe Brundtland (1987), el desarrollo sostenible es aquel que…",
+      opts: [
+        "Maximiza el crecimiento económico sin límites",
+        "Conserva el medio ambiente a expensas del desarrollo social",
+        "Satisface las necesidades del presente sin comprometer a las generaciones futuras",
+        "Prioriza los derechos de los países industrializados"
+      ],
+      ans: 2,
+      feedback: "✅ Correcto. Esta es la definición clásica del desarrollo sostenible propuesta por la Comisión Brundtland en 1987."
+    },
+    {
+      q: "¿Cuál pensador contemporáneo propuso el concepto de 'ciudadanía multicultural' para valorar la diversidad cultural?",
+      opts: ["John Rawls", "Will Kymlicka", "Jürgen Habermas", "Martha Nussbaum"],
+      ans: 1,
+      feedback: "✅ Correcto. Will Kymlicka es el filósofo político que desarrolló el concepto de ciudadanía multicultural, reconociendo los derechos de las minorías culturales."
+    }
+  ];
+
+  let current = 0, score = 0, answered = false;
+
+  function startQuiz() {
+    current = 0; score = 0; answered = false;
+    document.getElementById('quizMain').style.display = '';
+    document.getElementById('qResult').classList.remove('show');
+    renderQ();
+  }
+
+  function renderQ() {
+    answered = false;
+    const d = quizData[current];
+    // Progress dots
+    const prog = document.getElementById('qProgress');
+    prog.innerHTML = quizData.map((_,i) =>
+      `<div class="qp-dot ${i < current ? 'done' : i === current ? 'active' : ''}"></div>`
+    ).join('');
+    document.getElementById('qQuestion').textContent = d.q;
+    const optsEl = document.getElementById('qOpts');
+    optsEl.innerHTML = d.opts.map((o,i) =>
+      `<button class="quiz-opt" onclick="selectOpt(this,${i})">${o}</button>`
+    ).join('');
+    const fb = document.getElementById('qFeedback');
+    fb.textContent = ''; fb.className = 'quiz-feedback';
+    document.getElementById('qNext').classList.remove('visible');
+  }
+
+  function selectOpt(btn, idx) {
+    if (answered) return;
+    answered = true;
+    const d = quizData[current];
+    const opts = document.querySelectorAll('.quiz-opt');
+    opts[d.ans].classList.add('correct');
+    const fb = document.getElementById('qFeedback');
+    if (idx === d.ans) {
+      score++;
+      fb.textContent = d.feedback;
+      fb.className = 'quiz-feedback show ok';
+    } else {
+      btn.classList.add('wrong');
+      fb.textContent = '❌ No es correcto. ' + d.feedback;
+      fb.className = 'quiz-feedback show ko';
+    }
+    document.getElementById('qNext').classList.add('visible');
+  }
+
+  function nextQ() {
+    current++;
+    if (current < quizData.length) { renderQ(); }
+    else { showResult(); }
+  }
+
+  function showResult() {
+    document.getElementById('quizMain').style.display = 'none';
+    const res = document.getElementById('qResult');
+    res.classList.add('show');
+    document.getElementById('rScore').textContent = `${score}/${quizData.length}`;
+    const pct = score / quizData.length;
+    let msg = pct === 1 ? '¡Perfecto! Dominas el módulo. 🏆' :
+              pct >= .8 ? 'Muy bien. Tienes sólidos conocimientos éticos. 🌟' :
+              pct >= .6 ? 'Bien. Repasa los subtemas con menor puntaje. 📚' :
+                          'Sigue estudiando. Cada intento es aprendizaje. 💪';
+    document.getElementById('rMsg').textContent = msg;
+  }
+
+  startQuiz();
+</script>
+</body>
+</html>
